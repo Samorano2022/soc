@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Social Report Form</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton:wght@400&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: white;
+        min-height: 100vh;
+      }
+
+      .container {
+        background-color: white;
+        min-height: 100vh;
+      }
+
+      .header {
+        padding-top: 85px;
+        padding-bottom: 24px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .logo {
+        height: 97.599px;
+        width: 103.5px;
+        position: relative;
+      }
+
+      .logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .title {
+        font-family: "Anton", sans-serif;
+        font-size: 30px;
+        color: #0a0419;
+        text-align: center;
+        margin: 0;
+      }
+
+      .form-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 32px;
+        padding: 0 16px;
+        padding-bottom: 80px;
+      }
+
+      .card {
+        width: 100%;
+        max-width: 512px;
+        background-color: white;
+        /* border: 1px solid #e5e7eb; */
+        border-radius: 8px;
+        padding: 24px;
+        /* box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1); */
+      }
+
+      .field-group {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        width: 100%;
+        margin-bottom: 32px;
+      }
+
+      .label {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 14px;
+        font-weight: 400;
+        color: #121212;
+      }
+
+      .asterisk {
+        width: 10px;
+        height: 10px;
+        color: #ef4444;
+      }
+
+      .input-container {
+        background-color: #ededed;
+        height: 48px;
+        border-radius: 8px;
+        position: relative;
+        width: 100%;
+        padding: 0 14px;
+      }
+
+      .input {
+        position: absolute;
+        left: 18px;
+        right: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        background-color: transparent;
+        border: none;
+        outline: none;
+        font-size: 17px;
+        color: #121212;
+        width: calc(100% - 48px);
+        font-family: "Inter", sans-serif;
+      }
+
+      .input::placeholder {
+        color: #817e7e;
+        font-size: 12.5px;
+      }
+select.input-container{
+    margin-right: 14px;
+}
+      .section-title {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 14px;
+        font-weight: 400;
+        color: #121212;
+        margin-bottom: 14px;
+      }
+
+      .name-phone-group {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-bottom: 16px;
+      }
+
+      .add-button {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 4px;
+        font-size: 14px;
+        font-weight: 500;
+        color: #121212;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 8px 0;
+        width: 100%;
+        font-family: "Inter", sans-serif;
+      }
+
+      .add-button:hover {
+        color: #2563eb;
+      }
+
+      .remove-button {
+        font-size: 14px;
+        color: #817e7e;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 4px 8px;
+        align-self: flex-end;
+        font-family: "Inter", sans-serif;
+      }
+
+      .remove-button:hover {
+        color: #ef4444;
+      }
+
+      .save-button {
+        background-color: #1c1e96;
+        color: #fefefe;
+        height: 48px;
+        width: 100% !important;
+        padding: 0 32px;
+        border-radius: 14px;
+        border: none;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        font-family: "Inter", sans-serif;
+      }
+
+      .save-button:hover {
+        background-color: #1e3a8a;
+      }
+
+      .save-container {
+        display: flex;
+        justify-content: center;
+        padding-top: 32px;
+        width: 512px;
+      }
+
+      .section-container {
+        width: 100%;
+        margin-bottom: 32px;
+      }
+      .dynamic-section {
+        margin-top: 10px;
+      }
+    
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <div class="header">
+        <div class="logo">
+          <!-- Replace with your actual logo image -->
+          <img src="asset/issacharlogo.png" alt="Logo" />
+        </div>
+        <h1 class="title">The Men of Issachar Inc. Social Report</h1>
+        <p>Kindly fill out the following social form for your center.</p>
+      </div>
+
+      <!-- Form Container -->
+      <div class="form-container">
+        <div class="card">
+          <form id="socialReportForm">
+            <!-- Basic Information Fields -->
+            <div class="field-group">
+              <label class="label">
+                Name of Church Centre
+                <span class="asterisk">*</span>
+              </label>
+              <div class="input-container">
+                <input
+                  type="text"
+                  name="churchCentre"
+                  placeholder="Church Center"
+                  class="input"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="label">
+                Name of Church Pastor
+                <span class="asterisk">*</span>
+              </label>
+              <div class="input-container">
+                <input
+                  type="text"
+                  name="churchPastor"
+                  placeholder="Church Pastor"
+                  class="input"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="label">
+                Name of Social Team Coordinator
+                <span class="asterisk">*</span>
+              </label>
+              <div class="input-container">
+                <input
+                  type="text"
+                  name="socialTeamCoordinator"
+                  placeholder="Social Team Coordinatior"
+                  class="input"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="label">
+                Phone Number
+                <span class="asterisk">*</span>
+              </label>
+              <div class="input-container">
+                <input
+                  type="tel"
+                  name="phoneNumber"
+                  placeholder="Phone Number"
+                  class="input"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="label">
+                No. of Social Team Members
+                <span class="asterisk">*</span>
+              </label>
+              <div class="input-container">
+                <input
+                  type="number"
+                  name="socialTeamMembers"
+                  placeholder="No. of Social Team Members"
+                  class="input"
+                  required
+                />
+              </div>
+            </div>
+
+            <!-- Dynamic Sections -->
+            <div class="section-container">
+              <h3 class="section-title">
+                Child Naming
+                <!-- <span class="asterisk">*</span> -->
+              </h3>
+              <div id="childNaming" class="dynamic-section">
+                <!-- Initial 2 entries will be added by JavaScript -->
+              </div>
+              <button
+                type="button"
+                class="add-button"
+                onclick="addNamePhoneEntry('childNaming')"
+              >
+                <span style="font-size: 14px; margin-right: 4px">+</span>
+                Add more
+              </button>
+            </div>
+
+            <div class="section-container">
+              <h3 class="section-title">
+                Wedding Anniversary
+                <!-- <span class="asterisk">*</span> -->
+              </h3>
+              <div id="weddingAnniversary" class="dynamic-section">
+                <!-- Initial 2 entries will be added by JavaScript -->
+              </div>
+              <button
+                type="button"
+                class="add-button"
+                onclick="addNamePhoneEntry('weddingAnniversary')"
+              >
+                <span style="font-size: 14px; margin-right: 4px">+</span>
+                Add more
+              </button>
+            </div>
+
+            <div class="section-container">
+              <h3 class="section-title">
+                House Foundation
+                <!-- <span class="asterisk">*</span> -->
+              </h3>
+              <div id="houseFoundation" class="dynamic-section">
+                <!-- Initial 2 entries will be added by JavaScript -->
+              </div>
+              <button
+                type="button"
+                class="add-button"
+                onclick="addNamePhoneEntry('houseFoundation')"
+              >
+                <span style="font-size: 14px; margin-right: 4px">+</span>
+                Add more
+              </button>
+            </div>
+
+            <div class="section-container">
+              <h3 class="section-title">
+                House Warming/Dedication
+                <!-- <span class="asterisk">*</span> -->
+              </h3>
+              <div id="houseWarmingDedication" class="dynamic-section">
+                <!-- Initial 2 entries will be added by JavaScript -->
+              </div>
+              <button
+                type="button"
+                class="add-button"
+                onclick="addNamePhoneEntry('houseWarmingDedication')"
+              >
+                <span style="font-size: 14px; margin-right: 4px">+</span>
+                Add more
+              </button>
+            </div>
+
+            <div class="section-container">
+              <h3 class="section-title">
+                Retirement
+                <!-- <span class="asterisk">*</span> -->
+              </h3>
+              <div id="retirement" class="dynamic-section">
+                <!-- Initial 2 entries will be added by JavaScript -->
+              </div>
+              <button
+                type="button"
+                class="add-button"
+                onclick="addNamePhoneEntry('retirement')"
+              >
+                <span style="font-size: 14px; margin-right: 4px">+</span>
+                Add more
+              </button>
+            </div>
+
+
+            <div class="field-group">
+              <label class="label"> Graduation Category </label>
+              <!-- <div class="input-container">
+                <input
+                  type="text"
+                  name="socialTeamMembers"
+                  placeholder="Graduation"
+                  class="input"
+                  required
+                /> -->
+                <select class="input-container">
+                  <option value="">Unskilled</option>
+                  <option value="">Artisan</option>
+                  <option value="">Bsc</option>
+                  <option value="">Msc</option>
+                  <option value="">Phd</option>
+                </select>
+                <div id="graduation" class="dynamic-section">
+                    <!-- Initial 2 entries will be added by JavaScript -->
+                  </div>
+                  <button
+                    type="button"
+                    class="add-button"
+                    onclick="addNamePhoneEntry('graduation')"
+                  >
+                    <span style="font-size: 14px; margin-right: 4px">+</span>
+                    Add more
+                  </button>
+              </div>
+              <div class="field-group">
+                <label class="label">
+                    Miscellaneous
+                  <span class="asterisk">*</span>
+                </label>
+                <div class="input-container">
+                  <input
+                    type="value"
+                    name="socialTeamMembers"
+                    placeholder="Amount (NGN)"
+                    class="input"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Save Button -->
+            <div class="save-container">
+              <button type="submit" class="save-button">Save</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Initialize form data
+      let formData = {
+        churchCentre: "",
+        churchPastor: "",
+        socialTeamCoordinator: "",
+        phoneNumber: "",
+        socialTeamMembers: "",
+        childNaming: [],
+        weddingAnniversary: [],
+        houseFoundation: [],
+        houseWarmingDedication: [],
+        retirement: [],
+      };
+
+      let entryCounter = 0;
+
+      // Initialize dynamic sections with 2 entries each
+      function initializeDynamicSections() {
+        const sections = [
+          "childNaming",
+          "weddingAnniversary",
+          "houseFoundation",
+          "houseWarmingDedication",
+          "retirement",
+          "graduation"
+        ];
+
+        sections.forEach((section) => {
+          // Add 2 initial entries for each section
+          addNamePhoneEntry(section);
+          //   addNamePhoneEntry(section);
+        });
+      }
+
+      // Add name/phone entry to a section
+      function addNamePhoneEntry(sectionId) {
+        entryCounter++;
+        const section = document.getElementById(sectionId);
+        const entryId = `entry_${sectionId}_${entryCounter}`;
+
+        const entryDiv = document.createElement("div");
+        entryDiv.className = "name-phone-group";
+        entryDiv.id = entryId;
+
+        const nameInputContainer = document.createElement("div");
+        nameInputContainer.className = "input-container";
+
+        const nameInput = document.createElement("input");
+        nameInput.type = "text";
+        nameInput.name = `${sectionId}_name_${entryCounter}`;
+        nameInput.placeholder = "Name";
+        nameInput.className = "input";
+        nameInput.addEventListener("input", () =>
+          updateFormData(sectionId, entryId, "name", nameInput.value)
+        );
+
+        nameInputContainer.appendChild(nameInput);
+
+        const phoneInputContainer = document.createElement("div");
+        phoneInputContainer.className = "input-container";
+
+        const phoneInput = document.createElement("input");
+        phoneInput.type = "tel";
+        phoneInput.name = `${sectionId}_phone_${entryCounter}`;
+        phoneInput.placeholder = "Phone Number";
+        phoneInput.className = "input";
+        phoneInput.addEventListener("input", () =>
+          updateFormData(sectionId, entryId, "phoneNumber", phoneInput.value)
+        );
+
+        phoneInputContainer.appendChild(phoneInput);
+
+        entryDiv.appendChild(nameInputContainer);
+        entryDiv.appendChild(phoneInputContainer);
+
+        // Add remove button if there are more than 2 entries in the section
+        const currentEntries = section.querySelectorAll(".name-phone-group");
+        if (currentEntries.length >= 1) {
+          const removeButton = document.createElement("button");
+          removeButton.type = "button";
+          removeButton.className = "remove-button";
+          removeButton.textContent = "Remove";
+          removeButton.onclick = () => removeNamePhoneEntry(sectionId, entryId);
+
+          entryDiv.appendChild(removeButton);
+        }
+
+        section.appendChild(entryDiv);
+
+        // Initialize in form data
+        if (!formData[sectionId]) {
+          formData[sectionId] = [];
+        }
+
+        formData[sectionId].push({
+          id: entryId,
+          name: "",
+          phoneNumber: "",
+        });
+      }
+
+      // Remove name/phone entry
+      function removeNamePhoneEntry(sectionId, entryId) {
+        const section = document.getElementById(sectionId);
+        const entryElement = document.getElementById(entryId);
+
+        if (entryElement) {
+          section.removeChild(entryElement);
+
+          // Remove from form data
+          formData[sectionId] = formData[sectionId].filter(
+            (entry) => entry.id !== entryId
+          );
+        }
+      }
+
+      // Update form data
+      function updateFormData(sectionId, entryId, field, value) {
+        if (formData[sectionId]) {
+          const entry = formData[sectionId].find((e) => e.id === entryId);
+          if (entry) {
+            entry[field] = value;
+          }
+        }
+      }
+
+      // Handle form submission
+      document
+        .getElementById("socialReportForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          // Get basic form data
+          const formElements = this.elements;
+          formData.churchCentre = formElements.churchCentre.value;
+          formData.churchPastor = formElements.churchPastor.value;
+          formData.socialTeamCoordinator =
+            formElements.socialTeamCoordinator.value;
+          formData.phoneNumber = formElements.phoneNumber.value;
+          formData.socialTeamMembers = formElements.socialTeamMembers.value;
+
+          console.log("Form Data:", formData);
+
+          // Convert to JSON for easy transfer to backend
+          const jsonData = JSON.stringify(formData, null, 2);
+          console.log("JSON Data:", jsonData);
+
+          // Here you would typically send the data to your backend
+          alert("Data saved successfully! Check console for details.");
+
+          // Example of how you might send to a backend:
+          /*
+            fetch('/api/social-report', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: jsonData
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('Success:', data);
+                alert('Data saved successfully!');
+            })
+            .catch((error) => {
+                console.error('Error:', error);
+                alert('Error saving data. Please try again.');
+            });
+            */
+        });
+
+      // Initialize the form when the page loads
+      document.addEventListener("DOMContentLoaded", function () {
+        initializeDynamicSections();
+      });
+    </script>
+  </body>
+</html>
